@@ -368,6 +368,57 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+    // HERO TYPEWRITER EFFECT
+
+    const typingElement = document.getElementById("typing-text");
+
+    if (typingElement) {
+
+        const words = [
+            "Web Designer",
+            "Web Developer",
+            "Technology Enthusiast",
+            "Digital Solutions Creator"
+        ];
+
+        let wordIndex = 0;
+        let characterIndex = 0;
+        let isDeleting = false;
+
+        function typeWriter() {
+
+            const currentWord = words[wordIndex];
+
+            if (isDeleting) {
+                characterIndex--;
+            } else {
+                characterIndex++;
+            }
+
+            typingElement.textContent =
+                currentWord.substring(0, characterIndex);
+
+            let speed = isDeleting ? 45 : 100;
+
+            if (!isDeleting && characterIndex === currentWord.length) {
+                speed = 1800;
+                isDeleting = true;
+            }
+
+            else if (isDeleting && characterIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                speed = 400;
+            }
+
+            setTimeout(typeWriter, speed);
+        }
+
+        typeWriter();
+    }
+
+
+
     /* ================================================
        8. IMAGE FALLBACK
     ================================================ */
